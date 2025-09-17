@@ -2,6 +2,13 @@
   text-align: center;
 }
 
+.inputext {
+  height: 20px;
+  width: 100px;
+  margin: auto;
+  border: 1px solid #000;;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;
@@ -34,5 +41,127 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+
+.timeline-wrapper {
+  padding: 40px 20px;
+  background: #f5f5f5;
+}
+
+.timeline-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.timeline-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  min-width: 60px;
+}
+
+.tick-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.tick {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 28px;
+  text-align: center;
+  z-index: 2;
+}
+
+.tick.complete {
+  background-color: green;
+}
+
+.timeline-segment {
+  height: 4px;
+  flex-grow: 1;
+  margin-left: -2px;
+  z-index: 1;
+}
+
+.timeline-segment.complete {
+  background-color: green;
+}
+
+.timeline-segment.upcoming {
+  background-color: #007bff;
+}
+
+.text-wrapper {
+  margin-top: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.tooltip-date {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.tooltip-title {
+  font-size: 12px;
+  color: #444;
+}
+
+/* 📱 Mobile responsive layout */
+@media screen and (max-width: 768px) {
+  .timeline-line {
+    flex-direction: column;
+    align-items: flex-start;
+    border-left: 4px solid #007bff;
+    padding-left: 20px;
+  }
+
+  .timeline-point {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .tick-wrapper {
+    margin-right: 10px;
+  }
+
+  .timeline-segment {
+    display: none;
+  }
+
+  .text-wrapper {
+    text-align: left;
+    margin-top: 0;
+  }
+
+  .tick.complete {
+    background-color: green;
+  }
+
+  .timeline-line::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: -4px;
+    width: 4px;
+    height: 100%;
+    background-color: #007bff;
+    z-index: 0;
   }
 }
